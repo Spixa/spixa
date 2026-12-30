@@ -1,3 +1,12 @@
 [submodule "themes/duckling"]
 	path = themes/duckling
 	url = https://git.aparoksha.dev/david-swift/duckling.git
+[submodule "themes/helloblog"]
+	path = themes/helloblog
+	url = https://github.com/Cnkrru/zola-theme-helloblog
+[submodule "themes/austere"]
+	path = themes/austere
+	url = https://github.com/tomwrw/austere-theme-zola
+[submodule "blog/themes/terminal"]
+	path = blog/themes/terminal
+	url = https://github.com/panr/hugo-theme-terminal.git

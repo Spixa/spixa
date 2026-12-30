@@ -1,0 +1,25 @@
+.alert {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--accent);
+    background: color-mix(
+        in srgb,
+        var(--accent) 8%,
+        var(--background)
+    );
+}
+
+.alert-title {
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+}
+
+.alert p:last-child {
+    margin-bottom: 0;
+}
+
+.alert-note      { border-left-color: #58a6ff; }
+.alert-tip       { border-left-color: #3fb950; }
+.alert-important { border-left-color: #bc8cff; }
+.alert-warning   { border-left-color: #d29922; }
+.alert-caution   { border-left-color: #f85149; }

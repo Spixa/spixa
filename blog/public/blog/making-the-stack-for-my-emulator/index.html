@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  
+    <title>Making the stack for my emulator :: spixa&#39;s blog</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Making the stack Making the stack is as easy as giving it an address, usually the end of the entire memory region. in my case at 0x0800_0000 (128MiB in), because it grows negatively inwards. And to use it, all you have to do, is move around the sp register (stack pointer) which is the alias for x2. and then calling sw and lw on this register to do pushing and popping operations!
+" />
+<meta name="keywords" content="" />
+
+  <meta name="robots" content="noodp" />
+
+<link rel="canonical" href="http://localhost:1313/blog/making-the-stack-for-my-emulator/" />
+
+
+
+
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/buttons.min.86f6b4c106b6c6eb690ae5203d36b442c1f66f718ff4e8164fa86cf6c61ad641.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/code.min.ebb0e63654287be64f6ef52ef64a205c088cc131dfb243446dd230374c9f64b0.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/fonts.min.5bb7ed13e1d00d8ff39ea84af26737007eb5051b157b86fc24487c94f3dc8bbe.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/footer.min.eb8dfc2c6a7eafa36cd3ba92d63e69e849e2200e0002a228d137f236b09ecd75.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/gist.min.a751e8b0abe1ba8bc53ced52a38b19d8950fe78ca29454ea8c2595cf26aad5c0.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/header.min.75c7eb0e2872d95ff48109c6647d0223a38db52e2561dd87966eb5fc7c6bdac6.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/main.min.36833afd348409fc6c3d09d0897c5833d9d5bf1ff31f5e60ea3ee42ce2b1268c.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/menu.min.3c17467ebeb3d38663dce68f71f519901124fa5cbb4519b2fb0667a21e9aca39.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/pagination.min.bbb986dbce00a5ce5aca0504b7925fc1c581992a4bf57f163e5d69cc1db7d836.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/post.min.e6dddd258e64c83e05cec0cd49c05216742d42fc8ecbfbe6b67083412b609bd3.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/syntax.min.e98305f089f93e75879779698addf667480f040f088cd94a38026d523c07e9c1.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/terminal.min.e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/terms.min.b81791663c3790e738e571cdbf802312390d30e4b1d8dc9d814a5b5454d0ac11.css">
+
+
+<link rel="stylesheet" href="http://localhost:1313/terminal.css">
+
+<link rel="stylesheet" href="http://localhost:1313/style.css">
+
+
+<link rel="shortcut icon" href="http://localhost:1313/favicon.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+
+
+<meta name="twitter:card" content="summary" />
+
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Making the stack for my emulator">
+<meta property="og:description" content="Making the stack Making the stack is as easy as giving it an address, usually the end of the entire memory region. in my case at 0x0800_0000 (128MiB in), because it grows negatively inwards. And to use it, all you have to do, is move around the sp register (stack pointer) which is the alias for x2. and then calling sw and lw on this register to do pushing and popping operations!
+" />
+<meta property="og:url" content="http://localhost:1313/blog/making-the-stack-for-my-emulator/" />
+<meta property="og:site_name" content="spixa&#39;s blog" />
+
+
+  
+
+<meta property="og:image" content="http://localhost:1313/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+
+
+  <meta property="article:published_time" content="2026-09-22 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body>
+
+
+<div class="container">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="/">
+  <div class="logo">
+    spixa
+  </div>
+</a>
+
+    </div>
+    
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/">Home</a></li>
+        
+      
+        
+          <li><a href="/about/">About</a></li>
+        
+      
+        
+          <li><a href="/posts/">Posts</a></li>
+        
+      
+        
+          <li><a href="/projects/">Projects</a></li>
+        
+      
+        
+          <li><a href="/gallery/">Gallery</a></li>
+        
+      
+        
+          <li><a href="/music/">Music</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
+    
+  </div>
+  
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
+    
+      
+        
+          <li><a href="/" >Home</a></li>
+        
+      
+        
+          <li><a href="/about/" >About</a></li>
+        
+      
+        
+          <li><a href="/posts/" >Posts</a></li>
+        
+      
+        
+          <li><a href="/projects/" >Projects</a></li>
+        
+      
+        
+          <li><a href="/gallery/" >Gallery</a></li>
+        
+      
+        
+          <li><a href="/music/" >Music</a></li>
+        
+      
+      
+    
+  </ul>
+</nav>
+
+  
+</header>
+
+
+  <div class="content">
+    
+<article class="post">
+  <h1 class="post-title">
+    <a href="http://localhost:1313/blog/making-the-stack-for-my-emulator/">Making the stack for my emulator</a>
+  </h1>
+  <div class="post-meta"><time class="post-date">2026-09-22</time></div>
+
+  
+    <span class="post-tags">
+      
+      #<a href="http://localhost:1313/tags/rust/">rust</a>&nbsp;
+      
+      #<a href="http://localhost:1313/tags/emulation/">emulation</a>&nbsp;
+      
+    </span>
+  
+  
+
+
+  
+
+  <div class="post-content"><div>
+        <h4 id="making-the-stack">Making the stack<a href="#making-the-stack" class="hanchor" ariaLabel="Anchor">#</a> </h4>
+<p>Making the stack is as easy as giving it an address, usually the end of the entire memory region. in my case at <code>0x0800_0000</code> (128MiB in), because it grows negatively inwards. And to use it, all you have to do, is move around the <code>sp</code> register (stack pointer) which is the alias for <code>x2</code>. and then calling sw and lw on this register to do pushing and popping operations!</p>
+<p>no need to set its location at the start of the program though, it is preemptively set:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rust" data-lang="rust"><span class="line"><span class="cl"><span class="k">pub</span><span class="w"> </span><span class="k">fn</span> <span class="nf">new</span><span class="p">(</span><span class="n">bus</span>: <span class="nc">Bus</span><span class="p">)</span><span class="w"> </span>-&gt; <span class="nc">Self</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">cpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">Self</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">regs</span>: <span class="p">[</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="mi">32</span><span class="p">],</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">pc</span>: <span class="nc">DRAM_BASE</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">bus</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">};</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// set stack pointer (sp) to somewhere at the top of the memory
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">cpu</span><span class="p">.</span><span class="n">regs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0800_0000</span><span class="p">;</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">cpu</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p>We can actually test it right now, I&rsquo;ll explain what this does in the next post, but here&rsquo;s the test:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-asm" data-lang="asm"><span class="line"><span class="cl"><span class="na">.section</span> <span class="no">.text</span>
+</span></span><span class="line"><span class="cl"><span class="na">.globl</span> <span class="no">_start</span>
+</span></span><span class="line"><span class="cl"><span class="nl">_start:</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">mv</span> <span class="no">s0</span><span class="p">,</span> <span class="no">sp</span> <span class="c1"># save original sp
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1"># push two values (LIFO order)
+</span></span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a0</span><span class="p">,</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">t0</span><span class="p">,</span> <span class="mi">0xAAAAAAAA</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">addi</span> <span class="no">sp</span><span class="p">,</span> <span class="no">sp</span><span class="p">,</span> <span class="p">-</span><span class="mi">4</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">sw</span> <span class="no">t0</span><span class="p">,</span> <span class="mi">0</span><span class="p">(</span><span class="no">sp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a0</span><span class="p">,</span> <span class="mi">2</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">t1</span><span class="p">,</span> <span class="mi">0xBBBBBBBB</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">addi</span> <span class="no">sp</span><span class="p">,</span> <span class="no">sp</span><span class="p">,</span> <span class="p">-</span><span class="mi">4</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">sw</span> <span class="no">t1</span><span class="p">,</span> <span class="mi">0</span><span class="p">(</span><span class="no">sp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># pop top, verify it&#39;s t1
+</span></span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a0</span><span class="p">,</span> <span class="mi">3</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">lw</span> <span class="no">t2</span><span class="p">,</span> <span class="mi">0</span><span class="p">(</span><span class="no">sp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">bne</span> <span class="no">t2</span><span class="p">,</span> <span class="no">t1</span><span class="p">,</span> <span class="no">fail</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">addi</span> <span class="no">sp</span><span class="p">,</span> <span class="no">sp</span><span class="p">,</span> <span class="mi">4</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># pop next, verify it&#39;s t0
+</span></span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a0</span><span class="p">,</span> <span class="mi">4</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">lw</span> <span class="no">t2</span><span class="p">,</span> <span class="mi">0</span><span class="p">(</span><span class="no">sp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">bne</span> <span class="no">t2</span><span class="p">,</span> <span class="no">t0</span><span class="p">,</span> <span class="no">fail</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">addi</span> <span class="no">sp</span><span class="p">,</span> <span class="no">sp</span><span class="p">,</span> <span class="mi">4</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># sp must be back where we started
+</span></span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a0</span><span class="p">,</span> <span class="mi">5</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">bne</span> <span class="no">sp</span><span class="p">,</span> <span class="no">s0</span><span class="p">,</span> <span class="no">fail</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># nested call: callee saves ra/s0/s1, uses its own frame
+</span></span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a0</span><span class="p">,</span> <span class="mi">6</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">jal</span> <span class="no">ra</span><span class="p">,</span> <span class="no">inner</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">t3</span><span class="p">,</span> <span class="mi">123</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">bne</span> <span class="no">a0</span><span class="p">,</span> <span class="no">t3</span><span class="p">,</span> <span class="no">fail</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a0</span><span class="p">,</span> <span class="mi">0</span> <span class="c1"># success
+</span></span></span><span class="line"><span class="cl">    <span class="nf">j</span> <span class="no">done</span>
+</span></span><span class="line"><span class="cl"><span class="nl">fail:</span>
+</span></span><span class="line"><span class="cl"><span class="nl">done:</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a7</span><span class="p">,</span> <span class="mi">93</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">ecall</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nl">inner:</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">addi</span> <span class="no">sp</span><span class="p">,</span> <span class="no">sp</span><span class="p">,</span> <span class="p">-</span><span class="mi">16</span> <span class="c1"># make a frame
+</span></span></span><span class="line"><span class="cl">    <span class="nf">sw</span> <span class="no">ra</span><span class="p">,</span> <span class="mi">12</span><span class="p">(</span><span class="no">sp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">sw</span> <span class="no">s0</span><span class="p">,</span> <span class="mi">8</span><span class="p">(</span><span class="no">sp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">sw</span> <span class="no">s1</span><span class="p">,</span> <span class="mi">4</span><span class="p">(</span><span class="no">sp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">s1</span><span class="p">,</span> <span class="mi">123</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">mv</span> <span class="no">a0</span><span class="p">,</span> <span class="no">s1</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">lw</span> <span class="no">s1</span><span class="p">,</span> <span class="mi">4</span><span class="p">(</span><span class="no">sp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">lw</span> <span class="no">s0</span><span class="p">,</span> <span class="mi">8</span><span class="p">(</span><span class="no">sp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">lw</span> <span class="no">ra</span><span class="p">,</span> <span class="mi">12</span><span class="p">(</span><span class="no">sp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">addi</span> <span class="no">sp</span><span class="p">,</span> <span class="no">sp</span><span class="p">,</span> <span class="mi">16</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">ret</span>
+</span></span></code></pre></div><p>This simple stack test passed.</p>
+
+
+  <blockquote class="alert alert-important">
+    <p class="alert-title">
+      
+        Important
+      
+    </p>
+    <p>Passing means we got exit code 0 after executing it, due to exit being called while <code>a0</code> had <code>0x0</code> loaded and not <code>0x1</code>, <code>0x2</code>, <code>0x3</code>, <code>0x4</code>, <code>0x5</code> or <code>0x6</code>, as these were the fail cases inside the code, as you can see from all the <code>li a0, n</code> calls.</p>
+<p>This means we are ready for stack frames for all our functions, It is however the job of the codegen and by extention the compiler to generate all the assembly for the function prologue and epilogue* which I&rsquo;ll be talm bout soon</p>
+<h5 id="function-prologue-and-epilogue">Function prologue and epilogue<a href="#function-prologue-and-epilogue" class="hanchor" ariaLabel="Anchor">#</a> </h5>
+<p>The function prologue/epilogue are headers and footers for our functions, which need to facilitate the creation of the stack frame and storing the return address and other information, at the start.
+and then pulling back the stack pointer and reloading the previous return address from the memory at the end.</p>
+  </blockquote>
+
+
+
+      </div></div>
+
+  
+    
+<div class="pagination">
+  <div class="pagination__title">
+    <span class="pagination__title-h">Read other posts</span>
+    <hr />
+  </div>
+  <div class="pagination__buttons">
+    
+      <a href="http://localhost:1313/blog/forgetting-to-set-up-crt0/" class="button inline prev">
+        &lt; [<span class="button__text">Forgetting to set up crt0</span>]
+      </a>
+    
+    
+      ::
+    
+    
+      <a href="http://localhost:1313/blog/adding-syscalls-to-my-emulator/" class="button inline next">
+         [<span class="button__text">Adding syscalls to my emulator</span>] &gt;
+      </a>
+    
+  </div>
+</div>
+
+
+  
+
+  
+    
+
+  
+</article>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    
+      <div class="copyright">
+        <span>© 2026 Powered by <a href="https://gohugo.io">Hugo</a></span>
+    
+      <span>:: <a href="https://github.com/panr/hugo-theme-terminal" target="_blank">Theme</a> made by <a href="https://github.com/panr" target="_blank">panr</a></span>
+      </div>
+  </div>
+</footer>
+
+
+
+
+
+
+<script type="text/javascript" src="/bundle.min.js"></script>
+
+
+
+
+
+  
+</div>
+
+</body>
+</html>

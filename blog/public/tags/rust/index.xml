@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Rust on spixa&#39;s blog</title>
+		<link>http://localhost:1313/tags/rust/</link>
+		<description>Recent content in Rust on spixa&#39;s blog</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 22 Sep 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/rust/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Making the stack for my emulator</title>
+				<link>http://localhost:1313/blog/making-the-stack-for-my-emulator/</link>
+				<pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/making-the-stack-for-my-emulator/</guid>
+				<description>&lt;h4 id=&#34;making-the-stack&#34;&gt;Making the stack&lt;/h4&gt;&#xA;&lt;p&gt;Making the stack is as easy as giving it an address, usually the end of the entire memory region. in my case at &lt;code&gt;0x0800_0000&lt;/code&gt; (128MiB in), because it grows negatively inwards. And to use it, all you have to do, is move around the &lt;code&gt;sp&lt;/code&gt; register (stack pointer) which is the alias for &lt;code&gt;x2&lt;/code&gt;. and then calling sw and lw on this register to do pushing and popping operations!&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

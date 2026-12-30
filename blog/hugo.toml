@@ -1,0 +1,84 @@
+
+baseURL = "https://moss.spixa.cc.cd/"
+title = "spixa's blog"
+theme = "terminal"
+locale = "en-US"
+
+pagination.pagerSize = 5
+
+[permalinks]
+  posts = "/blog/:slug/"
+
+[markup.highlight]
+  noClasses = false
+
+[params]
+  contentTypeName = "posts"
+  showMenuItems = 6
+  showLanguageSelector = false
+  fullWidthTheme = false
+  centerTheme = false
+  autoCover = true
+  showLastUpdated = false
+
+[languages.en]
+  label = "English"
+  title = "spixa's blog"
+
+  [languages.en.params]
+    subtitle = "hi"
+    owner = "spixa"
+    keywords = ""
+    copyright = ""
+    menuMore = "Show more"
+    readMore = "Read more"
+    readOtherPosts = "Read other posts"
+    newerPosts = "Newer posts"
+    olderPosts = "Older posts"
+    missingContentMessage = "Page not found..."
+    missingBackButtonLabel = "Back to home page"
+    minuteReadingTime = "min read"
+    words = "words"
+
+    [languages.en.params.logo]
+      logoText = "spixa"
+      logoHomeLink = "/"
+
+  [languages.en.menu]
+
+    [[languages.en.menu.main]]
+      identifier = "home"
+      name = "Home"
+      url = "/"
+      weight = 1
+
+    [[languages.en.menu.main]]
+      identifier = "about"
+      name = "About"
+      url = "/about/"
+      weight = 2
+
+    [[languages.en.menu.main]]
+      identifier = "posts"
+      name = "Posts"
+      url = "/posts/"
+      weight = 3
+
+    [[languages.en.menu.main]]
+      identifier = "projects"
+      name = "Projects"
+      url = "/projects/"
+      weight = 4
+
+    [[languages.en.menu.main]]
+      identifier = "gallery"
+      name = "Gallery"
+      url = "/gallery/"
+      weight = 5
+
+    [[languages.en.menu.main]]
+      identifier = "music"
+      name = "Music"
+      url = "/music/"
+      weight = 6
+

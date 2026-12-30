@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  
+    <title>Emulation Journey :: spixa&#39;s blog</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="I decided to make an emulator alongside my programming language which within itself is a separate and very cool project! I get to understand and implement the ISA&rsquo;s scientists and engineers have carefully engineered
+I&rsquo;m going with the RISC-V ISA, specifically the RV32IM (possibly RV32IMFD). this allows native operations on 32 bit integers alongside multiplication and division! and th3 &ldquo;possibly&rdquo; one also adds the single and double precision floating point extentions!
+" />
+<meta name="keywords" content="" />
+
+  <meta name="robots" content="noodp" />
+
+<link rel="canonical" href="http://localhost:1313/blog/emulation-journey/" />
+
+
+
+
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/buttons.min.86f6b4c106b6c6eb690ae5203d36b442c1f66f718ff4e8164fa86cf6c61ad641.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/code.min.ebb0e63654287be64f6ef52ef64a205c088cc131dfb243446dd230374c9f64b0.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/fonts.min.5bb7ed13e1d00d8ff39ea84af26737007eb5051b157b86fc24487c94f3dc8bbe.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/footer.min.eb8dfc2c6a7eafa36cd3ba92d63e69e849e2200e0002a228d137f236b09ecd75.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/gist.min.a751e8b0abe1ba8bc53ced52a38b19d8950fe78ca29454ea8c2595cf26aad5c0.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/header.min.75c7eb0e2872d95ff48109c6647d0223a38db52e2561dd87966eb5fc7c6bdac6.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/main.min.36833afd348409fc6c3d09d0897c5833d9d5bf1ff31f5e60ea3ee42ce2b1268c.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/menu.min.3c17467ebeb3d38663dce68f71f519901124fa5cbb4519b2fb0667a21e9aca39.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/pagination.min.bbb986dbce00a5ce5aca0504b7925fc1c581992a4bf57f163e5d69cc1db7d836.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/post.min.e6dddd258e64c83e05cec0cd49c05216742d42fc8ecbfbe6b67083412b609bd3.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/syntax.min.e98305f089f93e75879779698addf667480f040f088cd94a38026d523c07e9c1.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/terminal.min.e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/terms.min.b81791663c3790e738e571cdbf802312390d30e4b1d8dc9d814a5b5454d0ac11.css">
+
+
+<link rel="stylesheet" href="http://localhost:1313/terminal.css">
+
+<link rel="stylesheet" href="http://localhost:1313/style.css">
+
+
+<link rel="shortcut icon" href="http://localhost:1313/favicon.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+
+
+<meta name="twitter:card" content="summary" />
+
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Emulation Journey">
+<meta property="og:description" content="I decided to make an emulator alongside my programming language which within itself is a separate and very cool project! I get to understand and implement the ISA&rsquo;s scientists and engineers have carefully engineered
+I&rsquo;m going with the RISC-V ISA, specifically the RV32IM (possibly RV32IMFD). this allows native operations on 32 bit integers alongside multiplication and division! and th3 &ldquo;possibly&rdquo; one also adds the single and double precision floating point extentions!
+" />
+<meta property="og:url" content="http://localhost:1313/blog/emulation-journey/" />
+<meta property="og:site_name" content="spixa&#39;s blog" />
+
+
+  
+
+<meta property="og:image" content="http://localhost:1313/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+
+
+  <meta property="article:published_time" content="2026-09-19 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body>
+
+
+<div class="container">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="/">
+  <div class="logo">
+    spixa
+  </div>
+</a>
+
+    </div>
+    
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/">Home</a></li>
+        
+      
+        
+          <li><a href="/about/">About</a></li>
+        
+      
+        
+          <li><a href="/posts/">Posts</a></li>
+        
+      
+        
+          <li><a href="/projects/">Projects</a></li>
+        
+      
+        
+          <li><a href="/gallery/">Gallery</a></li>
+        
+      
+        
+          <li><a href="/music/">Music</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
+    
+  </div>
+  
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
+    
+      
+        
+          <li><a href="/" >Home</a></li>
+        
+      
+        
+          <li><a href="/about/" >About</a></li>
+        
+      
+        
+          <li><a href="/posts/" >Posts</a></li>
+        
+      
+        
+          <li><a href="/projects/" >Projects</a></li>
+        
+      
+        
+          <li><a href="/gallery/" >Gallery</a></li>
+        
+      
+        
+          <li><a href="/music/" >Music</a></li>
+        
+      
+      
+    
+  </ul>
+</nav>
+
+  
+</header>
+
+
+  <div class="content">
+    
+<article class="post">
+  <h1 class="post-title">
+    <a href="http://localhost:1313/blog/emulation-journey/">Emulation Journey</a>
+  </h1>
+  <div class="post-meta"><time class="post-date">2026-09-19</time></div>
+
+  
+  
+
+
+  
+
+  <div class="post-content"><div>
+        <p>I decided to make an emulator alongside my programming language which within itself is a separate and very cool project! I get to understand and implement the ISA&rsquo;s scientists and engineers have carefully engineered</p>
+<p>I&rsquo;m going with the RISC-V ISA, specifically the RV32IM (possibly RV32IMFD). this allows native operations on 32 bit integers alongside multiplication and division! and th3 &ldquo;possibly&rdquo; one also adds the single and double precision floating point extentions!</p>
+<p>{{ image(url=&ldquo;public/isas.jpg&rdquo;, alt=&ldquo;Incase you want to learn more about other extentions &ldquo;) }}</p>
+<h2 id="preface">Preface<a href="#preface" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>this ISA is PACKED man. and there are some core principles that need to be upheld that make this packedness property extremely interesring.</p>
+<p>so for starters, each instruction consists of an opcode (7 bits) and possibly 2 other descriptors for it (funct3 which is 3 bits and funct7 which is 7 bits)</p>
+<p>there&rsquo;s also always the rd register number, and the rs1 and rs2 registers for instructions that do need them. since there are 32 registers, you KNOW they only use 5 bits to represent each.</p>
+<p>so overall for the easiest format of instruction we&rsquo;ll learn today (the R-type) which needs every single one of these, we have everything ready! R-types are the register + register instructions</p>
+<p>example:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-asm" data-lang="asm"><span class="line"><span class="cl"><span class="nf">add</span> <span class="no">x1</span><span class="p">,</span> <span class="no">x2</span><span class="p">,</span> <span class="no">x3</span> <span class="c1"># x1 = x2 + x3
+</span></span></span></code></pre></div><p>the I-types are another easy one we could quickly glance past! it&rsquo;s just register + immediate (constants) operations</p>
+<p>and decoding them actually needs some skill, when it comes to retrieving the immediate (constant):</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rust" data-lang="rust"><span class="line"><span class="cl"><span class="k">fn</span> <span class="nf">decode_i_imm</span><span class="p">(</span><span class="n">inst</span>: <span class="kt">u32</span><span class="p">)</span><span class="w"> </span>-&gt; <span class="kt">u32</span> <span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">sign_extend</span><span class="p">(</span><span class="n">inst</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p>the constants we&rsquo;re allowed to use in I-types are 12 bit integers. we shift the number 20 to the right and then extend the two&rsquo;s complement signed 12-bit integer out of it</p>
+<p>examples of the I-type could be immediate binary ops between rs1 and them which get saved to rd:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-asm" data-lang="asm"><span class="line"><span class="cl"><span class="nf">addi</span> <span class="no">x1</span><span class="p">,</span> <span class="no">x2</span><span class="p">,</span> <span class="mi">50</span> <span class="c1"># x1 = x2 + 50
+</span></span></span></code></pre></div><p>brace yourself because this concludes the easy formats. the J-type and B-type for jumping and branching (conditional jumps and control flow) get EXTRA confusing because of how packed this thing is</p>
+<h2 id="other-instruction-types">Other instruction types<a href="#other-instruction-types" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>the S-type is for store, and it utilizes both source registers (rs1 = base address and rs2 = value to store)
+examples:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-asm" data-lang="asm"><span class="line"><span class="cl"><span class="nf">sw</span> <span class="no">x1</span><span class="p">,</span> <span class="mi">8</span><span class="p">(</span><span class="no">x2</span><span class="p">)</span> <span class="c1"># mem[x2 + 8] = x1
+</span></span></span></code></pre></div><p>now comes the time to talk about this one rule that neeeds to be upheld: keeping rs1, rs2, rd, funct3 and opcode rigidly in place (in the same bit positions) across as many formats as possible, so that the CPU and the hardware have an easier time accessing these bits.</p>
+<p>So there are these 3 formats that cannot pack their desired n-bit signed immediate integer (their constant operand) all in one piece,  the S-type that we just talked about, the J-type and the B-type. instead they scatter the immediate number all over the instruction! which is really really cool.</p>
+<p>after i talk about what instructions include the B-type and J-type, we can look at the most extreme version of this immediate number scattering which happens in the B-type</p>
+<p>examples of the J-type:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-asm" data-lang="asm"><span class="line"><span class="cl"><span class="c1"># pc is the program counter, jal is the unconditional jump opcode
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">jal</span> <span class="no">x1</span><span class="p">,</span> <span class="no">label</span> <span class="c1"># x1 = pc + 4 (return address), pc += offset (jump to a new offset)
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">jal</span> <span class="no">x0</span><span class="p">,</span> <span class="no">label</span> <span class="c1"># the x0 register is always 0, so this just jumps to a label without a care about the return addr
+</span></span></span><span class="line"><span class="cl"><span class="nf">and</span> <span class="no">the</span> <span class="no">B-type</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl"><span class="nf">beq</span> <span class="no">x1</span><span class="p">,</span> <span class="no">x2</span><span class="p">,</span> <span class="no">label</span> <span class="c1"># if x1 == x2 -&gt; pc += offset
+</span></span></span></code></pre></div><p>this might JUMP at you why the B-type would be the most extreme one, it is because it involves both source registers AND an immediate number, and also funct3 descriptors are allowed for variety in the opcodes, and this immediate number is a 13-bit one scattered all over the instruction, and can be retrieved like so:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rust" data-lang="rust"><span class="line"><span class="cl"><span class="k">fn</span> <span class="nf">decode_b_imm</span><span class="p">(</span><span class="n">inst</span>: <span class="kt">u32</span><span class="p">)</span><span class="w"> </span>-&gt; <span class="kt">u32</span> <span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">imm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(((</span><span class="n">inst</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">31</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="o">|</span><span class="w"> </span><span class="p">(((</span><span class="n">inst</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w">  </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">11</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="o">|</span><span class="w"> </span><span class="p">(((</span><span class="n">inst</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">25</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x3f</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="o">|</span><span class="w"> </span><span class="p">(((</span><span class="n">inst</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w">  </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0xf</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">sign_extend</span><span class="p">(</span><span class="n">imm</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p>this translates to the following mapping for the immediate number in the B-type operations being scattered like so:</p>
+<pre tabindex="0"><code>bit 31 -&gt; imm[12]
+bit 7 -&gt; imm[11]
+bit 30..25 -&gt; imm[10:5]
+bit 11..8 -&gt; imm[4:1]
+bit 0 -&gt; imm[0]
+</code></pre><p>and then we can reconstruct the immediate as a two&rsquo;s complement 13-bit signed integer and start execution of our conditional jumps! (<code>beq</code>, <code>bne</code>, <code>blt</code>*, <code>bge</code> <code>etc</code>)</p>
+
+
+  <blockquote>
+    <p>Also a side note, there are the BLT and BGE branch operations which are &ldquo;less than&rdquo; and &ldquo;greater than or equal to&rdquo;, but there are no &ldquo;less than or equal to&rdquo; or &ldquo;greater than&rdquo; ops, because these 2 ops are mutually exclusive! (a is either less than b, or it is necessarily greater than or equal to b), it goes without saying, but im only saying this because my language along pretty much all of them out there have all 4 permutations of this, so this needs to be accounted for</p>
+
+  </blockquote>
+
+
+<h2 id="rust-song-and-dance">Rust song and dance<a href="#rust-song-and-dance" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>I swear I&rsquo;ll stop touching on very surface level stuff and start researching the actual logistics of this but this is another cool thing: a little Rust song and dance when it comes to the load instructions (they are I-types), as we try to read from the RAM (this is effectuated by the virtual bus)</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rust" data-lang="rust"><span class="line"><span class="cl"><span class="c1">// in the opcode matching
+</span></span></span><span class="line"><span class="cl"><span class="no">LOAD</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">imm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decode_i_imm</span><span class="p">(</span><span class="n">inst</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">regs</span><span class="p">[</span><span class="n">rs1</span><span class="p">].</span><span class="n">wrapping_add</span><span class="p">(</span><span class="n">imm</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">funct3</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="mh">0x0</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">bus</span><span class="p">.</span><span class="n">read_byte</span><span class="p">(</span><span class="n">addr</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i8</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="c1">// LB
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="mh">0x1</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">bus</span><span class="p">.</span><span class="n">read_half</span><span class="p">(</span><span class="n">addr</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i16</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="c1">// LH
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="c1">// ... other possible loading modes (Lw, LBU, LHU)
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">};</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="bp">self</span><span class="p">.</span><span class="n">write_reg</span><span class="p">(</span><span class="n">rd</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p>only interested in the LB (load byte) and LH (load half) operations here, because 1. they are signed integers and 2. they are not quite a word! and the combination of these 2 facts, can get us doing something as bizarre as this:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rust" data-lang="rust"><span class="line"><span class="cl"><span class="n">read_byte</span><span class="p">(</span><span class="n">addr</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i8</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u32</span><span class="w">
+</span></span></span></code></pre></div><p>Three type casts in a row, but it makes perfect sense. it comes back to the two&rsquo;s complement situation and it also kinda reminds me of shifting gears in a car.</p>
+<p>the first thing to point out is that, crudely speaking, unsignedness is both useful when representing unsigned integers, and also for raw information as well, so no disrespect to whoever requested the LB operation, the bus can only give us raw bytes, which come in the form of <code>u8</code>. then we can assign it to actually it being an <code>i8</code>, and the important insight here is that, at the end we want to treat it as raw information, but don&rsquo;t go out there casting the <code>i8</code> to a <code>u32</code>, that&rsquo;s 2 little requests at once. this is the shifting gears analogy i came up with. first extend the integer to 32-bit signed (<code>as i32</code>) and then and only then turn it to crude information! (<code>as u32</code>)</p>
+<p>or you can use this cool function I use when the conversions aren&rsquo;t as easy as 8/16 to 32 :</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rust" data-lang="rust"><span class="line"><span class="cl"><span class="cp">#[inline]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">fn</span> <span class="nf">sign_extend</span><span class="p">(</span><span class="n">value</span>: <span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">bits</span>: <span class="kt">u32</span><span class="p">)</span><span class="w"> </span>-&gt; <span class="kt">u32</span> <span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">shift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">bits</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">((</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">shift</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">shift</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u32</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p>this concludes the very surface level stuff I wanted to first talk about, next on the list is adding syscalls! through ecall ops and a Linux ABI calling convention that I&rsquo;ll happily copy so I can immediately test it out using <code>riscv32-unknown-elf-gcc</code></p>
+<h2 id="execution">Execution<a href="#execution" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>the program counter (<code>pc</code>) is the address representing the current instruction being executed in memory. it is initially set to the constant <code>DRAM_BASE</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-rust" data-lang="rust"><span class="line"><span class="cl"><span class="k">const</span><span class="w"> </span><span class="no">DRAM_BASE</span>: <span class="kt">u32</span> <span class="o">=</span><span class="w"> </span><span class="mh">0x0000_0000</span><span class="p">;</span><span class="w">
+</span></span></span></code></pre></div><p>our driver code for the emulator, being a simple one, is expecting a .bin file which just contains all the instructions and data with no header, not an ELF which has those, so not only do we compile the program into elf, we also have to objcopy and extract the binary out of the elf!</p>
+<p>here&rsquo;s how we do exactly that:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">riscv64-unknown-elf-gcc -nostdlib -nostartfiles -march<span class="o">=</span>rv32i -mabi<span class="o">=</span>ilp32 -Ttext<span class="o">=</span>0x0 -o hello.elf hello.s
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">riscv64-unknown-elf-objcopy -O binary hello.elf hello.bin
+</span></span></code></pre></div><p>our emulator will then start writing the .bin file word for word (lol) in the memory starting from DRAM_BASE (0u32), beginning from the .text at the 0th byte, as per our instructions.</p>
+<p>Peep the argument -Ttext=0x0. this should hopefully make the ELF linker put .text at address 0, matching our DRAM_BASE and ultimately the initial program counter (pc). so we can begin execution by executing each instruction in series and moving forward</p>
+<p>the key here is just making sure the emulator&rsquo;s pc starts where the binary expects</p>
+<p>Once I add ecalls according to the Linux ABI calling convention, hello world should look like this:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-asm" data-lang="asm"><span class="line"><span class="cl"><span class="na">.section</span> <span class="no">.data</span>
+</span></span><span class="line"><span class="cl"><span class="nl">msg:</span>
+</span></span><span class="line"><span class="cl">    <span class="na">.asciz</span> <span class="s">&#34;Hello from my emulator!\n&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="na">.section</span> <span class="no">.text</span>
+</span></span><span class="line"><span class="cl"><span class="na">.globl</span> <span class="no">_start</span>
+</span></span><span class="line"><span class="cl"><span class="nl">_start:</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># syscall function ids are loaded into the a7 register, and their arguments are loaded into a0 and onwards
+</span></span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a7</span><span class="p">,</span> <span class="mi">64</span>  <span class="c1"># &#34;write&#34; syscall
+</span></span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a0</span><span class="p">,</span> <span class="mi">1</span>   <span class="c1"># stdout for arg0 of &#34;write&#34;
+</span></span></span><span class="line"><span class="cl">    <span class="nf">la</span> <span class="no">a1</span><span class="p">,</span> <span class="no">msg</span> <span class="c1"># address for the start of our string 
+</span></span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a2</span><span class="p">,</span> <span class="mi">24</span> <span class="c1"># length of our string
+</span></span></span><span class="line"><span class="cl">    <span class="nf">ecall</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a7</span><span class="p">,</span> <span class="mi">93</span>  <span class="c1"># exit syscall
+</span></span></span><span class="line"><span class="cl">    <span class="nf">li</span> <span class="no">a0</span><span class="p">,</span> <span class="mi">0</span> <span class="c1"># exit code 0 
+</span></span></span><span class="line"><span class="cl">    <span class="nf">ecall</span>
+</span></span></code></pre></div>
+      </div></div>
+
+  
+    
+<div class="pagination">
+  <div class="pagination__title">
+    <span class="pagination__title-h">Read other posts</span>
+    <hr />
+  </div>
+  <div class="pagination__buttons">
+    
+      <a href="http://localhost:1313/blog/adding-syscalls-to-my-emulator/" class="button inline prev">
+        &lt; [<span class="button__text">Adding syscalls to my emulator</span>]
+      </a>
+    
+    
+    
+  </div>
+</div>
+
+
+  
+
+  
+    
+
+  
+</article>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    
+      <div class="copyright">
+        <span>© 2026 Powered by <a href="https://gohugo.io">Hugo</a></span>
+    
+      <span>:: <a href="https://github.com/panr/hugo-theme-terminal" target="_blank">Theme</a> made by <a href="https://github.com/panr" target="_blank">panr</a></span>
+      </div>
+  </div>
+</footer>
+
+
+
+
+
+
+<script type="text/javascript" src="/bundle.min.js"></script>
+
+
+
+
+
+  
+</div>
+
+</body>
+</html>
