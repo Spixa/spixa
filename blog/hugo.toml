@@ -48,7 +48,7 @@ pagination.pagerSize = 5
 
     [[languages.en.menu.main]]
       identifier = "home"
-      name = "home"
+      name = "~"
       url = "/"
       weight = 1
 
@@ -61,24 +61,24 @@ pagination.pagerSize = 5
     [[languages.en.menu.main]]
       identifier = "posts"
       name = "posts"
-      url = "/posts/"
+      url = "/stuff/"
       weight = 3
 
     [[languages.en.menu.main]]
       identifier = "projects"
-      name = "projects"
+      name = "/projects/"
       url = "/projects/"
       weight = 4
 
     [[languages.en.menu.main]]
       identifier = "gallery"
-      name = "gallery"
+      name = "/gallery/"
       url = "/gallery/"
       weight = 5
 
     [[languages.en.menu.main]]
       identifier = "music"
-      name = "music"
+      name = "/music/"
       url = "/music/"
       weight = 6
 
