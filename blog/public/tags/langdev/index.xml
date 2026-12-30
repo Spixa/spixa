@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Langdev on spixa&#39;s blog</title>
+		<link>http://localhost:1313/tags/langdev/</link>
+		<description>Recent content in Langdev on spixa&#39;s blog</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 26 Sep 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/langdev/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Emulator runtime</title>
+				<link>http://localhost:1313/blog/emulator-runtime/</link>
+				<pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/emulator-runtime/</guid>
+				<description>&lt;p&gt;I can now run and execute C code, so I made a C runtime for my emulator! Nothing too crazy but now an actual &amp;ldquo;language&amp;rdquo; like C can work with my emulator now which is cool. the runtime gets linked against all the assembly for testing:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;riscv64-elf-gcc -march&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;rv32im -mabi&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;ilp32 -ffreestanding &#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    -nostdlib -nostartfiles -O2 -Wall -Wextra &#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    -o elf/test_heap.elf src/asm/test_heap.s build/runtime.o &#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    -Wl,-Ttext&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;0x0 -nostdlib -nostartfiles -lgcc&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;calling-syscalls&#34;&gt;Calling syscalls&lt;/h2&gt;&#xA;&lt;p&gt;Here we have a couple of examples of the C runtime taking arguments and using our syscalls to do various stuff:&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

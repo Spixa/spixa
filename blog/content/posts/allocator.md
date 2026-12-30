@@ -1,7 +1,6 @@
 +++
 title = "The allocator"
 date = 2026-09-27
-[taxonomies]
 tags = ["rust", "emulation"]
 +++
 

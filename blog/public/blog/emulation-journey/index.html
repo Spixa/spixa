@@ -201,6 +201,14 @@ I&rsquo;m going with the RISC-V ISA, specifically the RV32IM (possibly RV32IMFD)
   <div class="post-meta"><time class="post-date">2026-09-19</time></div>
 
   
+    <span class="post-tags">
+      
+      #<a href="http://localhost:1313/tags/rust/">rust</a>&nbsp;
+      
+      #<a href="http://localhost:1313/tags/emulation/">emulation</a>&nbsp;
+      
+    </span>
+  
   
 
 
@@ -209,7 +217,10 @@ I&rsquo;m going with the RISC-V ISA, specifically the RV32IM (possibly RV32IMFD)
   <div class="post-content"><div>
         <p>I decided to make an emulator alongside my programming language which within itself is a separate and very cool project! I get to understand and implement the ISA&rsquo;s scientists and engineers have carefully engineered</p>
 <p>I&rsquo;m going with the RISC-V ISA, specifically the RV32IM (possibly RV32IMFD). this allows native operations on 32 bit integers alongside multiplication and division! and th3 &ldquo;possibly&rdquo; one also adds the single and double precision floating point extentions!</p>
-<p>{{ image(url=&ldquo;public/isas.jpg&rdquo;, alt=&ldquo;Incase you want to learn more about other extentions &ldquo;) }}</p>
+<figure><img src="/isas.jpg"
+			alt="Incase you want to learn more about other extentions">
+</figure>
+
 <h2 id="preface">Preface<a href="#preface" class="hanchor" ariaLabel="Anchor">#</a> </h2>
 <p>this ISA is PACKED man. and there are some core principles that need to be upheld that make this packedness property extremely interesring.</p>
 <p>so for starters, each instruction consists of an opcode (7 bits) and possibly 2 other descriptors for it (funct3 which is 3 bits and funct7 which is 7 bits)</p>

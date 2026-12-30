@@ -1,7 +1,6 @@
 +++
 title = "Emulator runtime"
 date = 2026-09-26
-[taxonomies]
 tags = ["rust", "emulation", "langdev"]
 +++
 

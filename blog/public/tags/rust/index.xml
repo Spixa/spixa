@@ -27,5 +27,12 @@
 				<guid>http://localhost:1313/blog/making-the-stack-for-my-emulator/</guid>
 				<description>&lt;h4 id=&#34;making-the-stack&#34;&gt;Making the stack&lt;/h4&gt;&#xA;&lt;p&gt;Making the stack is as easy as giving it an address, usually the end of the entire memory region. in my case at &lt;code&gt;0x0800_0000&lt;/code&gt; (128MiB in), because it grows negatively inwards. And to use it, all you have to do, is move around the &lt;code&gt;sp&lt;/code&gt; register (stack pointer) which is the alias for &lt;code&gt;x2&lt;/code&gt;. and then calling sw and lw on this register to do pushing and popping operations!&lt;/p&gt;</description>
 			</item>
+			<item>
+				<title>Emulation Journey</title>
+				<link>http://localhost:1313/blog/emulation-journey/</link>
+				<pubDate>Sat, 19 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/emulation-journey/</guid>
+				<description>&lt;p&gt;I decided to make an emulator alongside my programming language which within itself is a separate and very cool project! I get to understand and implement the ISA&amp;rsquo;s scientists and engineers have carefully engineered&lt;/p&gt;&#xA;&lt;p&gt;I&amp;rsquo;m going with the RISC-V ISA, specifically the RV32IM (possibly RV32IMFD). this allows native operations on 32 bit integers alongside multiplication and division! and th3 &amp;ldquo;possibly&amp;rdquo; one also adds the single and double precision floating point extentions!&lt;/p&gt;</description>
+			</item>
 	</channel>
 </rss>

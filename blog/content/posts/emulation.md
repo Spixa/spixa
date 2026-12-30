@@ -1,7 +1,6 @@
 +++
 title = "Emulation Journey"
 date = 2026-09-19
-[taxonomies]
 tags = ["rust", "emulation"]
 +++
 
@@ -9,7 +8,10 @@ I decided to make an emulator alongside my programming language which within its
 
 I'm going with the RISC-V ISA, specifically the RV32IM (possibly RV32IMFD). this allows native operations on 32 bit integers alongside multiplication and division! and th3 "possibly" one also adds the single and double precision floating point extentions!
 
-{{ image(url="public/isas.jpg", alt="Incase you want to learn more about other extentions ") }}
+{{< figure
+  src="/isas.jpg"
+  alt="Incase you want to learn more about other extentions"
+>}}
 
 ## Preface
 this ISA is PACKED man. and there are some core principles that need to be upheld that make this packedness property extremely interesring. 

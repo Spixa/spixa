@@ -1,7 +1,6 @@
 +++
 title = "Adding syscalls to my emulator"
 date = 2026-09-21
-[taxonomies]
 tags = ["rust", "emulation"]
 +++
 
