@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Tue, 22 Sep 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Sat, 26 Sep 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="http://localhost:1313/tags/emulation/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Forgetting to set up crt0</title>
+				<link>http://localhost:1313/blog/forgetting-to-set-up-crt0/</link>
+				<pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/forgetting-to-set-up-crt0/</guid>
+				<description>&lt;p&gt;Foolish was I, for not having a properly set up &lt;a href=&#34;https://en.wikipedia.org/wiki/Crt0&#34;&gt;crt0&lt;/a&gt; before writing C code.&lt;/p&gt;&#xA;&lt;p&gt;We actually don&amp;rsquo;t need the usual things you&amp;rsquo;d think the &lt;code&gt;crt0&lt;/code&gt; does like calling main, since this is the crt0 for the runtime itself.&lt;/p&gt;&#xA;&lt;p&gt;But you NEED to set up your global pointer, since it is heavily used by compiler optimizations to save an instruction when it comes to traversing around the &lt;code&gt;.sbss&lt;/code&gt; and &lt;code&gt;.sdata&lt;/code&gt; section. otherwise you&amp;rsquo;ll read garbage and unfortunately it was IMPOSSIBLE for me to figure out what exactly was wrong on my own.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Making the stack for my emulator</title>
 				<link>http://localhost:1313/blog/making-the-stack-for-my-emulator/</link>

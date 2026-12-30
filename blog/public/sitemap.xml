@@ -16,10 +16,22 @@
     <loc>http://localhost:1313/blog/the-allocator/</loc>
     <lastmod>2026-09-27T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>http://localhost:1313/tags/compiler/</loc>
+    <lastmod>2026-09-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/emulation/</loc>
+    <lastmod>2026-09-26T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/blog/emulator-runtime/</loc>
     <lastmod>2026-09-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/blog/forgetting-to-set-up-crt0/</loc>
+    <lastmod>2026-09-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/rust/</loc>
+    <lastmod>2026-09-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
     <lastmod>2026-09-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/blog/making-the-stack-for-my-emulator/</loc>
@@ -36,7 +48,5 @@
     <loc>http://localhost:1313/categories/</loc>
   </url><url>
     <loc>http://localhost:1313/projects/</loc>
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
   </url>
 </urlset>

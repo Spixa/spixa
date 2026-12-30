@@ -48,37 +48,37 @@ pagination.pagerSize = 5
 
     [[languages.en.menu.main]]
       identifier = "home"
-      name = "Home"
+      name = "home"
       url = "/"
       weight = 1
 
     [[languages.en.menu.main]]
       identifier = "about"
-      name = "About"
+      name = "about"
       url = "/about/"
       weight = 2
 
     [[languages.en.menu.main]]
       identifier = "posts"
-      name = "Posts"
+      name = "posts"
       url = "/posts/"
       weight = 3
 
     [[languages.en.menu.main]]
       identifier = "projects"
-      name = "Projects"
+      name = "projects"
       url = "/projects/"
       weight = 4
 
     [[languages.en.menu.main]]
       identifier = "gallery"
-      name = "Gallery"
+      name = "gallery"
       url = "/gallery/"
       weight = 5
 
     [[languages.en.menu.main]]
       identifier = "music"
-      name = "Music"
+      name = "music"
       url = "/music/"
       weight = 6
 
