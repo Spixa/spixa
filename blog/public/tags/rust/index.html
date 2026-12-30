@@ -123,7 +123,7 @@
         
       
         
-          <li><a href="/about/">about</a></li>
+          <li><a href="/about/">/about.md</a></li>
         
       
         
@@ -160,7 +160,7 @@
         
       
         
-          <li><a href="/about/" >about</a></li>
+          <li><a href="/about/" >/about.md</a></li>
         
       
         
@@ -193,6 +193,86 @@
   <h1>Posts for: #Rust</h1>
   
   <div class="posts">
+    
+      <article class="post on-list">
+        <h1 class="post-title">
+          <a href="http://localhost:1313/blog/the-allocator/">The allocator</a>
+        </h1>
+        <div class="post-meta"><time class="post-date">2026-09-27</time></div>
+
+        
+          <span class="post-tags">
+            
+            #<a href="http://localhost:1313/tags/rust/">rust</a>&nbsp;
+            
+            #<a href="http://localhost:1313/tags/emulation/">emulation</a>&nbsp;
+            
+          </span>
+        
+
+        
+
+
+        <div class="post-content">
+          
+            <p>I have made a free list allocator! But first I need to address a funny problem I came across, which was not setting up a proper <code>crt0</code> before proceeding to write C code! So naive of me. You can read more about it on <a href="@/blog/foolish.md">here</a>.</p>
+<p>With that out of the way, we can define our global constants without needing to worry about compiler optimizations destroying things</p>
+<h2 id="free-list-allocator">Free list allocator</h2>
+
+
+  <blockquote>
+    <p>A free list (or freelist) is a data structure used in a scheme for dynamic memory allocation. It operates by connecting unallocated regions of memory together in a linked list, using the first word of each unallocated region as a pointer to the next. It is most suitable for allocating from a memory pool, where all objects have the same size. - Wikipedia</p>
+
+  </blockquote>
+          
+        </div>
+
+        
+          <div>
+            <a class="read-more button inline" href="/blog/the-allocator/">[Read more]</a>
+          </div>
+        
+      </article>
+    
+      <article class="post on-list">
+        <h1 class="post-title">
+          <a href="http://localhost:1313/blog/emulator-runtime/">Emulator runtime</a>
+        </h1>
+        <div class="post-meta"><time class="post-date">2026-09-26</time></div>
+
+        
+          <span class="post-tags">
+            
+            #<a href="http://localhost:1313/tags/rust/">rust</a>&nbsp;
+            
+            #<a href="http://localhost:1313/tags/emulation/">emulation</a>&nbsp;
+            
+            #<a href="http://localhost:1313/tags/langdev/">langdev</a>&nbsp;
+            
+          </span>
+        
+
+        
+
+
+        <div class="post-content">
+          
+            <p>I can now run and execute C code, so I made a C runtime for my emulator! Nothing too crazy but now an actual &ldquo;language&rdquo; like C can work with my emulator now which is cool. the runtime gets linked against all the assembly for testing:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">riscv64-elf-gcc -march<span class="o">=</span>rv32im -mabi<span class="o">=</span>ilp32 -ffreestanding 
+</span></span><span class="line"><span class="cl">    -nostdlib -nostartfiles -O2 -Wall -Wextra 
+</span></span><span class="line"><span class="cl">    -o elf/test_heap.elf src/asm/test_heap.s build/runtime.o 
+</span></span><span class="line"><span class="cl">    -Wl,-Ttext<span class="o">=</span>0x0 -nostdlib -nostartfiles -lgcc
+</span></span></code></pre></div><h2 id="calling-syscalls">Calling syscalls</h2>
+<p>Here we have a couple of examples of the C runtime taking arguments and using our syscalls to do various stuff:</p>
+          
+        </div>
+
+        
+          <div>
+            <a class="read-more button inline" href="/blog/emulator-runtime/">[Read more]</a>
+          </div>
+        
+      </article>
     
       <article class="post on-list">
         <h1 class="post-title">
@@ -265,9 +345,9 @@
     
       <article class="post on-list">
         <h1 class="post-title">
-          <a href="http://localhost:1313/blog/emulation-journey/">Emulation Journey</a>
+          <a href="http://localhost:1313/blog/adding-syscalls-to-my-emulator/">Adding syscalls to my emulator</a>
         </h1>
-        <div class="post-meta"><time class="post-date">2026-09-19</time></div>
+        <div class="post-meta"><time class="post-date">2026-09-21</time></div>
 
         
           <span class="post-tags">
@@ -284,14 +364,37 @@
 
         <div class="post-content">
           
-            <p>I decided to make an emulator alongside my programming language which within itself is a separate and very cool project! I get to understand and implement the ISA&rsquo;s scientists and engineers have carefully engineered</p>
-<p>I&rsquo;m going with the RISC-V ISA, specifically the RV32IM (possibly RV32IMFD). this allows native operations on 32 bit integers alongside multiplication and division! and th3 &ldquo;possibly&rdquo; one also adds the single and double precision floating point extentions!</p>
+            <p>When it comes to a 32-bit Linux program, the ecall instruction triggers a system call with these register roles:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Register</th>
+					<th>Role</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>a7</code></td>
+					<td>Syscall number</td>
+			</tr>
+			<tr>
+					<td><code>a0-a5</code></td>
+					<td>Syscall arguments (up to 6)</td>
+			</tr>
+			<tr>
+					<td><code>a0</code></td>
+					<td>Return value after call</td>
+			</tr>
+	</tbody>
+</table>
+<p>Also it&rsquo;s important to note that unused argument registers do not need to be zeroed. That&rsquo;s just a newlib artifact. Linux itself only reads the registers it needs for a given syscall.</p>
+<p>with that in mind I did the bare minimum and handled the <code>exit</code> and <code>sys_write</code> ecalls like so:</p>
           
         </div>
 
         
           <div>
-            <a class="read-more button inline" href="/blog/emulation-journey/">[Read more]</a>
+            <a class="read-more button inline" href="/blog/adding-syscalls-to-my-emulator/">[Read more]</a>
           </div>
         
       </article>
@@ -301,6 +404,10 @@
   <div class="pagination__buttons">
     
     
+    
+      <a href="/tags/rust/page/2/" class="button inline next">
+        [<span class="button__text">Older posts</span>] &gt;
+      </a>
     
   </div>
 </div>

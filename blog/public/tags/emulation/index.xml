@@ -10,9 +10,23 @@
 		
 		
 		
-			<lastBuildDate>Sat, 26 Sep 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Sun, 27 Sep 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="http://localhost:1313/tags/emulation/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>The allocator</title>
+				<link>http://localhost:1313/blog/the-allocator/</link>
+				<pubDate>Sun, 27 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/the-allocator/</guid>
+				<description>&lt;p&gt;I have made a free list allocator! But first I need to address a funny problem I came across, which was not setting up a proper &lt;code&gt;crt0&lt;/code&gt; before proceeding to write C code! So naive of me. You can read more about it on &lt;a href=&#34;@/blog/foolish.md&#34;&gt;here&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;With that out of the way, we can define our global constants without needing to worry about compiler optimizations destroying things&lt;/p&gt;&#xA;&lt;h2 id=&#34;free-list-allocator&#34;&gt;Free list allocator&lt;/h2&gt;&#xA;&#xA;&#xA;  &lt;blockquote&gt;&#xA;    &lt;p&gt;A free list (or freelist) is a data structure used in a scheme for dynamic memory allocation. It operates by connecting unallocated regions of memory together in a linked list, using the first word of each unallocated region as a pointer to the next. It is most suitable for allocating from a memory pool, where all objects have the same size. - Wikipedia&lt;/p&gt;&#xA;&#xA;  &lt;/blockquote&gt;</description>
+			</item>
+			<item>
+				<title>Emulator runtime</title>
+				<link>http://localhost:1313/blog/emulator-runtime/</link>
+				<pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/emulator-runtime/</guid>
+				<description>&lt;p&gt;I can now run and execute C code, so I made a C runtime for my emulator! Nothing too crazy but now an actual &amp;ldquo;language&amp;rdquo; like C can work with my emulator now which is cool. the runtime gets linked against all the assembly for testing:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;riscv64-elf-gcc -march&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;rv32im -mabi&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;ilp32 -ffreestanding &#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    -nostdlib -nostartfiles -O2 -Wall -Wextra &#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    -o elf/test_heap.elf src/asm/test_heap.s build/runtime.o &#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    -Wl,-Ttext&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;0x0 -nostdlib -nostartfiles -lgcc&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;calling-syscalls&#34;&gt;Calling syscalls&lt;/h2&gt;&#xA;&lt;p&gt;Here we have a couple of examples of the C runtime taking arguments and using our syscalls to do various stuff:&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Forgetting to set up crt0</title>
 				<link>http://localhost:1313/blog/forgetting-to-set-up-crt0/</link>
@@ -26,6 +40,13 @@
 				<pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
 				<guid>http://localhost:1313/blog/making-the-stack-for-my-emulator/</guid>
 				<description>&lt;h4 id=&#34;making-the-stack&#34;&gt;Making the stack&lt;/h4&gt;&#xA;&lt;p&gt;Making the stack is as easy as giving it an address, usually the end of the entire memory region. in my case at &lt;code&gt;0x0800_0000&lt;/code&gt; (128MiB in), because it grows negatively inwards. And to use it, all you have to do, is move around the &lt;code&gt;sp&lt;/code&gt; register (stack pointer) which is the alias for &lt;code&gt;x2&lt;/code&gt;. and then calling sw and lw on this register to do pushing and popping operations!&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Adding syscalls to my emulator</title>
+				<link>http://localhost:1313/blog/adding-syscalls-to-my-emulator/</link>
+				<pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/adding-syscalls-to-my-emulator/</guid>
+				<description>&lt;p&gt;When it comes to a 32-bit Linux program, the ecall instruction triggers a system call with these register roles:&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Register&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Role&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;code&gt;a7&lt;/code&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Syscall number&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;code&gt;a0-a5&lt;/code&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Syscall arguments (up to 6)&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;code&gt;a0&lt;/code&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Return value after call&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;Also it&amp;rsquo;s important to note that unused argument registers do not need to be zeroed. That&amp;rsquo;s just a newlib artifact. Linux itself only reads the registers it needs for a given syscall.&lt;/p&gt;&#xA;&lt;p&gt;with that in mind I did the bare minimum and handled the &lt;code&gt;exit&lt;/code&gt; and &lt;code&gt;sys_write&lt;/code&gt; ecalls like so:&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Emulation Journey</title>
