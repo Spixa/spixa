@@ -60,13 +60,13 @@ pagination.pagerSize = 5
 
     [[languages.en.menu.main]]
       identifier = "posts"
-      name = "posts"
-      url = "/stuff/"
+      name = "/posts/"
+      url = "/posts/"
       weight = 3
 
     [[languages.en.menu.main]]
       identifier = "projects"
-      name = "/projects/"
+      name = "/stuff/"
       url = "/projects/"
       weight = 4
 
