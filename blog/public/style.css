@@ -23,3 +23,21 @@
 .alert-important { border-left-color: #bc8cff; }
 .alert-warning   { border-left-color: #d29922; }
 .alert-caution   { border-left-color: #f85149; }
+
+.enc-output {
+    white-space: pre-wrap;
+    word-break: break-word
+    margin-top: 1rem;
+    padding-top: 1rem;
+    opacity: 0.85;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+    transition: color 0.12s ease;
+    color: #9a9a9a;
+
+}
+
+.enc-output.solved {
+    color: #27F5D6;
+}

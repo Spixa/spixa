@@ -16,13 +16,19 @@
     <loc>http://localhost:1313/blog/moving-to-hugo/</loc>
     <lastmod>2026-12-31T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>http://localhost:1313/tags/experimental/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/blog/secrets/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/blog/first-blog-post/</loc>
     <lastmod>2026-10-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/first/</loc>
-    <lastmod>2026-10-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
     <lastmod>2026-10-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/emulation/</loc>

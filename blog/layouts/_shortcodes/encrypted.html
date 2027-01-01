@@ -1,0 +1,10 @@
+{{ $id := printf "enc-%d" (now.UnixNano) }}
+<script src="/js/decrypt.js" defer></script>
+<div class="enc-block" id="{{ $id }}" data-cipher="{{ .Inner | strings.TrimSpace }}">
+  <div class="enc-prompt">
+    <label>passkey:
+      <input class="enc-input" autocomplete="off" spellcheck="false">
+    </label>
+  </div>
+  <div class="enc-output" hidden></div>
+</div>

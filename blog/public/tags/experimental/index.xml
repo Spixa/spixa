@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Experimental on spixa&#39;s blog</title>
+		<link>http://localhost:1313/tags/experimental/</link>
+		<description>Recent content in Experimental on spixa&#39;s blog</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/experimental/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Secrets!</title>
+				<link>http://localhost:1313/blog/secrets/</link>
+				<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/secrets/</guid>
+				<description>&lt;p&gt;Hello my good friends! or wait.. you&amp;rsquo;re not my friend, are you? I just need to make sure&amp;hellip;&#xA;&#xA;&lt;script src=&#34;http://localhost:1313/js/decrypt.js&#34; defer&gt;&lt;/script&gt;&#xA;&lt;div class=&#34;enc-block&#34; id=&#34;enc-1798840266027579271&#34; data-cipher=&#34;NINndFLE/vaCPqJOos4nY1X4oY&amp;#43;NoQ4e07ctNY9KqFpOZd2Q1W4EwvDnc1fJVgsBqG3V&amp;#43;PK0K&amp;#43;7vce02aKWnBY6Zf6MApTvJe3ZFeaPHziVOaa2kW3JddOuE7xyT0dxbXuuJ5/UimuiyLXUxc3lbLefbnqzfUIcp2&amp;#43;eVW4gVETW&amp;#43;v839OnUI92ZcvnlFLsfLR9EiXgmhQcFDsN9OhjQCfRm08pmtu82L5QtLbl3nHIURTqebUTOXmQPxNGcIEPUVk4/mCUyIYSjRLW33XYt8JXTDfGD9IXJfLVM5os&amp;#43;kNso/LUiC/66OLjpjxgBrKIgwYlPEjcni/u0Z5fFggldPUUvwHKDVucOWf5H8CQwULZaJ2ABVg6V8vfvvIamS2xR0cPZ1O3ZDzPAYA7wD36tiVlKWeZAXroGM&#34;&gt;&#xA;  &lt;div class=&#34;enc-prompt&#34;&gt;&#xA;    &lt;label&gt;passkey:&#xA;      &lt;input class=&#34;enc-input&#34; autocomplete=&#34;off&#34; spellcheck=&#34;false&#34;&gt;&#xA;    &lt;/label&gt;&#xA;  &lt;/div&gt;&#xA;  &lt;div class=&#34;enc-output&#34; hidden&gt;&lt;/div&gt;&#xA;&lt;/div&gt;&#xA;&lt;/p&gt;&#xA;&lt;p&gt;Just kidding it&amp;rsquo;s all good if you dont know the passkey. This is just a test, for what IS possible. also the passphrase I chose for this is EVIL, man.&#xA;Well maybe not that enthusiastically, capitalization wise.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

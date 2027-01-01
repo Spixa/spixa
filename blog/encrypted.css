@@ -1,0 +1,13 @@
+.enc-output {
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #39ff14;
+  opacity: 0.85;
+
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+}
