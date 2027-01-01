@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Sat, 03 Oct 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -19,6 +19,20 @@
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 				<guid>http://localhost:1313/projects/first/</guid>
 				<description>&lt;p&gt;This website is powered by &lt;a href=&#34;https://gohugo.io&#34;&gt;Hugo&lt;/a&gt;, a static site generator written in Go!&lt;/p&gt;&#xA;&lt;h3 id=&#34;hosting&#34;&gt;Hosting&lt;/h3&gt;&#xA;&lt;p&gt;This website is hosted on CloudFlare pages connected from my &lt;a href=&#34;https://github.com/spixa/spixa&#34;&gt;GitHub page&lt;/a&gt;, with no backend as of now. But if it comes to it, a CloudFlare worker will do. I&amp;rsquo;m currently &lt;em&gt;&lt;strong&gt;broke&lt;/strong&gt;&lt;/em&gt; so it can&amp;rsquo;t get any better than this. That wasn&amp;rsquo;t rhetorical&lt;/p&gt;&#xA;&lt;h3 id=&#34;ambition&#34;&gt;Ambition&lt;/h3&gt;&#xA;&lt;p&gt;Hugo is pretty easy to work with! My ambition is to make one of my previous projects, or maybe even a new one, into an interactable thing that can be put on here&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>New year</title>
+				<link>http://localhost:1313/blog/new-year/</link>
+				<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/new-year/</guid>
+				<description>&lt;p&gt;Happy new year!&lt;/p&gt;&#xA;&lt;p&gt;My #1 new year&amp;rsquo;s resolution is to be more creative.&lt;/p&gt;&#xA;&lt;p&gt;Very vague I know, and I do believe ambiguity does lead to procrastination and ends up hindering actual progress, but the resolution that I keep to myself does include precisely how I&amp;rsquo;ll exact my plans, and the exposition of them even on a blog post like this also counteractively ends up killing motivation as well. So yeah I&amp;rsquo;ll just keep it at that.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Moving to Hugo</title>
+				<link>http://localhost:1313/blog/moving-to-hugo/</link>
+				<pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/blog/moving-to-hugo/</guid>
+				<description>&lt;p&gt;Goodbye Zola, Hello Hugo! Hugo terminal theme. All the way&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>First blog post</title>
