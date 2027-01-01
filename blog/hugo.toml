@@ -70,15 +70,15 @@ pagination.pagerSize = 5
       url = "/projects/"
       weight = 4
 
-    [[languages.en.menu.main]]
-      identifier = "gallery"
-      name = "/gallery/"
-      url = "/gallery/"
-      weight = 5
+    #[[languages.en.menu.main]]
+    #  identifier = "gallery"
+    #  name = "/gallery/"
+    #  url = "/gallery/"
+    #  weight = 5
 
-    [[languages.en.menu.main]]
-      identifier = "music"
-      name = "/music/"
-      url = "/music/"
-      weight = 6
+    #[[languages.en.menu.main]]
+    #  identifier = "music"
+    #  name = "/music/"
+    #  url = "/music/"
+    #  weight = 6
 

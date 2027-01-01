@@ -1,15 +1,47 @@
 {{ define "main" }}
-<h1>Blog posts</h1>
+<h1>blog posts</h1>
+<code> [ - = - = - = - = - h a p p y - = - = - n e w - = - = - y e a r - = - = - = - = - ] </code>
 
 {{ range .RegularPages.ByDate.Reverse }}
-<article>
-    <h2>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+<article class="post on-list">
+
+    {{/* same title style as the theme's default single/list layout */}}
+    <h2 class="post-title">
+        <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
     </h2>
 
-    <small>{{ .Date.Format "January 2, 2006" }}</small>
+    <div class="post-meta">
+        <small>
+            {{ .Date.Format "January 2, 2006" }}
+            {{ with .ReadingTime }} · {{ . }} min read{{ end }}
+            {{ with .WordCount }} · {{ . }} words{{ end }}
+        </small>
+    </div>
 
-    <p>{{ .Description }}</p>
+    {{ with .Params.tags }}
+        <span class="post-tags">
+            {{ range $i, $tag := . }}{{ if $i }} {{ end }}#<a href="{{ "tags/" | relURL }}{{ $tag | urlize }}">{{ $tag }}</a>{{ end }}
+        </span>
+    {{ end }}
+
+    <div class="post-content">
+        {{ if .Params.showFullContent }}
+            {{ .Content }}
+        {{ else if .Description }}
+            <p>{{ .Description | markdownify }}</p>
+        {{ else }}
+            {{ .Summary }}
+        {{ end }}
+    </div>
+
+    {{ if not .Params.showFullContent }}
+        <div>
+            <a class="read-more button inline" href="{{ .RelPermalink }}">
+                [{{ $.Site.Params.ReadMore | default "Read More" }}]
+            </a>
+        </div>
+    {{ end }}
+
 </article>
 {{ end }}
 {{ end }}

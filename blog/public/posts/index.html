@@ -134,14 +134,6 @@
           <li><a href="/projects/">/stuff/</a></li>
         
       
-        
-          <li><a href="/gallery/">/gallery/</a></li>
-        
-      
-        
-          <li><a href="/music/">/music/</a></li>
-        
-      
       
     </ul>
   </li>
@@ -171,14 +163,6 @@
           <li><a href="/projects/" >/stuff/</a></li>
         
       
-        
-          <li><a href="/gallery/" >/gallery/</a></li>
-        
-      
-        
-          <li><a href="/music/" >/music/</a></li>
-        
-      
       
     
   </ul>
@@ -190,97 +174,382 @@
 
   <div class="content">
     
-<h1>Blog posts</h1>
+<h1>blog posts</h1>
+<code> [ - = - = - = - = - h a p p y - = - = - n e w - = - = - y e a r - = - = - = - = - ] </code>
 
 
-<article>
-    <h2>
+<article class="post on-list">
+
+    
+    <h2 class="post-title">
         <a href="/blog/new-year/">New year</a>
     </h2>
 
-    <small>January 1, 2027</small>
+    <div class="post-meta">
+        <small>
+            January 1, 2027
+             · 1 min read
+             · 144 words
+        </small>
+    </div>
 
-    <p></p>
+    
+
+    <div class="post-content">
+        
+            <p>Happy new year!</p>
+<p>My #1 new year&rsquo;s resolution is to be more creative.</p>
+<p>Very vague I know, and I do believe ambiguity does lead to procrastination and ends up hindering actual progress, but the resolution that I keep to myself does include precisely how I&rsquo;ll exact my plans, and the exposition of them even on a blog post like this also counteractively ends up killing motivation as well. So yeah I&rsquo;ll just keep it at that.</p>
+        
+    </div>
+
+    
+        <div>
+            <a class="read-more button inline" href="/blog/new-year/">
+                [Read more]
+            </a>
+        </div>
+    
+
 </article>
 
-<article>
-    <h2>
+<article class="post on-list">
+
+    
+    <h2 class="post-title">
         <a href="/blog/moving-to-hugo/">Moving to Hugo</a>
     </h2>
 
-    <small>December 31, 2026</small>
+    <div class="post-meta">
+        <small>
+            December 31, 2026
+             · 1 min read
+             · 10 words
+        </small>
+    </div>
 
-    <p></p>
+    
+
+    <div class="post-content">
+        
+            <p>Goodbye Zola, Hello Hugo! Hugo terminal theme. All the way</p>
+        
+    </div>
+
+    
+        <div>
+            <a class="read-more button inline" href="/blog/moving-to-hugo/">
+                [Read more]
+            </a>
+        </div>
+    
+
 </article>
 
-<article>
-    <h2>
+<article class="post on-list">
+
+    
+    <h2 class="post-title">
         <a href="/blog/first-blog-post/">First blog post</a>
     </h2>
 
-    <small>October 3, 2026</small>
+    <div class="post-meta">
+        <small>
+            October 3, 2026
+             · 1 min read
+             · 27 words
+        </small>
+    </div>
 
-    <p></p>
+    
+        <span class="post-tags">
+            #<a href="/tags/first">first!</a>
+        </span>
+    
+
+    <div class="post-content">
+        
+            <p>This is the actual first blog post, previous ones are imported devlogs from my telegram channel.</p>
+<p>Anyway, I want to show you my favourite video on YouTube!
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/AgBaU9mmceQ?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
+</p>
+        
+    </div>
+
+    
+        <div>
+            <a class="read-more button inline" href="/blog/first-blog-post/">
+                [Read more]
+            </a>
+        </div>
+    
+
 </article>
 
-<article>
-    <h2>
+<article class="post on-list">
+
+    
+    <h2 class="post-title">
         <a href="/blog/the-allocator/">The allocator</a>
     </h2>
 
-    <small>September 27, 2026</small>
+    <div class="post-meta">
+        <small>
+            September 27, 2026
+             · 9 min read
+             · 1773 words
+        </small>
+    </div>
 
-    <p></p>
+    
+        <span class="post-tags">
+            #<a href="/tags/rust">rust</a> #<a href="/tags/emulation">emulation</a>
+        </span>
+    
+
+    <div class="post-content">
+        
+            <p>I have made a free list allocator! But first I need to address a funny problem I came across, which was not setting up a proper <code>crt0</code> before proceeding to write C code! So naive of me. You can read more about it on <a href="@/blog/foolish.md">here</a>.</p>
+<p>With that out of the way, we can define our global constants without needing to worry about compiler optimizations destroying things</p>
+<h2 id="free-list-allocator">Free list allocator</h2>
+
+
+  <blockquote>
+    <p>A free list (or freelist) is a data structure used in a scheme for dynamic memory allocation. It operates by connecting unallocated regions of memory together in a linked list, using the first word of each unallocated region as a pointer to the next. It is most suitable for allocating from a memory pool, where all objects have the same size. - Wikipedia</p>
+
+  </blockquote>
+        
+    </div>
+
+    
+        <div>
+            <a class="read-more button inline" href="/blog/the-allocator/">
+                [Read more]
+            </a>
+        </div>
+    
+
 </article>
 
-<article>
-    <h2>
+<article class="post on-list">
+
+    
+    <h2 class="post-title">
         <a href="/blog/forgetting-to-set-up-crt0/">Forgetting to set up crt0</a>
     </h2>
 
-    <small>September 26, 2026</small>
+    <div class="post-meta">
+        <small>
+            September 26, 2026
+             · 2 min read
+             · 330 words
+        </small>
+    </div>
 
-    <p></p>
+    
+        <span class="post-tags">
+            #<a href="/tags/rust">rust</a> #<a href="/tags/emulation">emulation</a> #<a href="/tags/compiler">compiler</a>
+        </span>
+    
+
+    <div class="post-content">
+        
+            <p>Foolish was I, for not having a properly set up <a href="https://en.wikipedia.org/wiki/Crt0">crt0</a> before writing C code.</p>
+<p>We actually don&rsquo;t need the usual things you&rsquo;d think the <code>crt0</code> does like calling main, since this is the crt0 for the runtime itself.</p>
+<p>But you NEED to set up your global pointer, since it is heavily used by compiler optimizations to save an instruction when it comes to traversing around the <code>.sbss</code> and <code>.sdata</code> section. otherwise you&rsquo;ll read garbage and unfortunately it was IMPOSSIBLE for me to figure out what exactly was wrong on my own.</p>
+        
+    </div>
+
+    
+        <div>
+            <a class="read-more button inline" href="/blog/forgetting-to-set-up-crt0/">
+                [Read more]
+            </a>
+        </div>
+    
+
 </article>
 
-<article>
-    <h2>
+<article class="post on-list">
+
+    
+    <h2 class="post-title">
         <a href="/blog/emulator-runtime/">Emulator runtime</a>
     </h2>
 
-    <small>September 26, 2026</small>
+    <div class="post-meta">
+        <small>
+            September 26, 2026
+             · 3 min read
+             · 486 words
+        </small>
+    </div>
 
-    <p></p>
+    
+        <span class="post-tags">
+            #<a href="/tags/rust">rust</a> #<a href="/tags/emulation">emulation</a> #<a href="/tags/langdev">langdev</a>
+        </span>
+    
+
+    <div class="post-content">
+        
+            <p>I can now run and execute C code, so I made a C runtime for my emulator! Nothing too crazy but now an actual &ldquo;language&rdquo; like C can work with my emulator now which is cool. the runtime gets linked against all the assembly for testing:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">riscv64-elf-gcc -march<span class="o">=</span>rv32im -mabi<span class="o">=</span>ilp32 -ffreestanding 
+</span></span><span class="line"><span class="cl">    -nostdlib -nostartfiles -O2 -Wall -Wextra 
+</span></span><span class="line"><span class="cl">    -o elf/test_heap.elf src/asm/test_heap.s build/runtime.o 
+</span></span><span class="line"><span class="cl">    -Wl,-Ttext<span class="o">=</span>0x0 -nostdlib -nostartfiles -lgcc
+</span></span></code></pre></div><h2 id="calling-syscalls">Calling syscalls</h2>
+<p>Here we have a couple of examples of the C runtime taking arguments and using our syscalls to do various stuff:</p>
+        
+    </div>
+
+    
+        <div>
+            <a class="read-more button inline" href="/blog/emulator-runtime/">
+                [Read more]
+            </a>
+        </div>
+    
+
 </article>
 
-<article>
-    <h2>
+<article class="post on-list">
+
+    
+    <h2 class="post-title">
         <a href="/blog/making-the-stack-for-my-emulator/">Making the stack for my emulator</a>
     </h2>
 
-    <small>September 22, 2026</small>
+    <div class="post-meta">
+        <small>
+            September 22, 2026
+             · 3 min read
+             · 471 words
+        </small>
+    </div>
 
-    <p></p>
+    
+        <span class="post-tags">
+            #<a href="/tags/rust">rust</a> #<a href="/tags/emulation">emulation</a>
+        </span>
+    
+
+    <div class="post-content">
+        
+            <h4 id="making-the-stack">Making the stack</h4>
+<p>Making the stack is as easy as giving it an address, usually the end of the entire memory region. in my case at <code>0x0800_0000</code> (128MiB in), because it grows negatively inwards. And to use it, all you have to do, is move around the <code>sp</code> register (stack pointer) which is the alias for <code>x2</code>. and then calling sw and lw on this register to do pushing and popping operations!</p>
+        
+    </div>
+
+    
+        <div>
+            <a class="read-more button inline" href="/blog/making-the-stack-for-my-emulator/">
+                [Read more]
+            </a>
+        </div>
+    
+
 </article>
 
-<article>
-    <h2>
+<article class="post on-list">
+
+    
+    <h2 class="post-title">
         <a href="/blog/adding-syscalls-to-my-emulator/">Adding syscalls to my emulator</a>
     </h2>
 
-    <small>September 21, 2026</small>
+    <div class="post-meta">
+        <small>
+            September 21, 2026
+             · 2 min read
+             · 294 words
+        </small>
+    </div>
 
-    <p></p>
+    
+        <span class="post-tags">
+            #<a href="/tags/rust">rust</a> #<a href="/tags/emulation">emulation</a>
+        </span>
+    
+
+    <div class="post-content">
+        
+            <p>When it comes to a 32-bit Linux program, the ecall instruction triggers a system call with these register roles:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Register</th>
+					<th>Role</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>a7</code></td>
+					<td>Syscall number</td>
+			</tr>
+			<tr>
+					<td><code>a0-a5</code></td>
+					<td>Syscall arguments (up to 6)</td>
+			</tr>
+			<tr>
+					<td><code>a0</code></td>
+					<td>Return value after call</td>
+			</tr>
+	</tbody>
+</table>
+<p>Also it&rsquo;s important to note that unused argument registers do not need to be zeroed. That&rsquo;s just a newlib artifact. Linux itself only reads the registers it needs for a given syscall.</p>
+<p>with that in mind I did the bare minimum and handled the <code>exit</code> and <code>sys_write</code> ecalls like so:</p>
+        
+    </div>
+
+    
+        <div>
+            <a class="read-more button inline" href="/blog/adding-syscalls-to-my-emulator/">
+                [Read more]
+            </a>
+        </div>
+    
+
 </article>
 
-<article>
-    <h2>
+<article class="post on-list">
+
+    
+    <h2 class="post-title">
         <a href="/blog/emulation-journey/">Emulation Journey</a>
     </h2>
 
-    <small>September 19, 2026</small>
+    <div class="post-meta">
+        <small>
+            September 19, 2026
+             · 8 min read
+             · 1525 words
+        </small>
+    </div>
 
-    <p></p>
+    
+        <span class="post-tags">
+            #<a href="/tags/rust">rust</a> #<a href="/tags/emulation">emulation</a>
+        </span>
+    
+
+    <div class="post-content">
+        
+            <p>I decided to make an emulator alongside my programming language which within itself is a separate and very cool project! I get to understand and implement the ISA&rsquo;s scientists and engineers have carefully engineered</p>
+<p>I&rsquo;m going with the RISC-V ISA, specifically the RV32IM (possibly RV32IMFD). this allows native operations on 32 bit integers alongside multiplication and division! and th3 &ldquo;possibly&rdquo; one also adds the single and double precision floating point extentions!</p>
+        
+    </div>
+
+    
+        <div>
+            <a class="read-more button inline" href="/blog/emulation-journey/">
+                [Read more]
+            </a>
+        </div>
+    
+
 </article>
 
 
